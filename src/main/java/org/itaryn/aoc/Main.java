@@ -19,6 +19,8 @@ public class Main implements Runnable {
 
     @Override
     public void run() {
-        days.forEach(exerciseHelper::runExercise);
+        days.stream()
+                .parallel()
+                .forEach(exerciseHelper::runExercise);
     }
 }
